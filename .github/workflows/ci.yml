@@ -69,6 +69,35 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Installa dipendenze (rispetta lockfile)
+        run: npm ci
+
+      - name: Esegui i test
+        run: npm test
+
+      - name: Costruisci sito
+        run: npm run build
+
+      - name: Smoke test su artefatto
+        run: |
+
+          if [ ! -s dist/index.html ]; then
+            echo "dist/index.html mancante o vuoto"
+            exit 1
+          fi
+
+          attesi=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/avvisi.json','utf8')).avvisi.length)")
+          trovati=$(grep -c '<td class="cod">' dist/index.html || true)
+
+          echo "Avvisi attesi: $attesi"
+          echo "Righe trovate: $trovati"
+
+          if [ "$attesi" -ne "$trovati" ]; then
+            echo "Mismatch: attesi $attesi, trovati $trovati"
+            exit 1
+          fi
+
+
       # TODO 3 - Tre step, in quest'ordine:
       #          a) installa ESATTAMENTE le dipendenze dichiarate nel lockfile
       #             (non "npm install": il comando che rispetta il lockfile)
