@@ -96,7 +96,12 @@ jobs:
             echo "Mismatch: attesi $attesi, trovati $trovati"
             exit 1
           fi
-
+      
+      - name: Carica cartella artefatto sito
+        uses: actions/uploadupload-artifact@v4
+        with:
+          name: sito
+          path: dist/
 
       # TODO 3 - Tre step, in quest'ordine:
       #          a) installa ESATTAMENTE le dipendenze dichiarate nel lockfile
