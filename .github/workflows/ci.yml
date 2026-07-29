@@ -12,7 +12,11 @@ name: CI
 # TODO 1 - Fai partire questo workflow su OGNI pull request verso main,
 #          e anche sui push diretti a main.
 on:
-  workflow_dispatch:
+  push:
+    branches : [main]
+  pull_request:
+    branches : [main]
+  #workflow_dispatch:
 
 permissions:
   contents: read
