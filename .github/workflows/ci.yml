@@ -98,7 +98,8 @@ jobs:
           fi
       
       - name: Carica cartella artefatto sito
-        uses: actions/uploadupload-artifact@v4
+        uses: actions/upload-artifact@v4
+        
         with:
           name: sito
           path: dist/
